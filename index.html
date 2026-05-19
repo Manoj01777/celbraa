@@ -1,0 +1,3199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="index, follow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celebra Premium — Interactive Event Hub</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #dfba6b;
+      --gold-light: #f7e2a9;
+      --gold-dark: #a6833c;
+      --dark: #070709;
+      --dark2: #0f0f14;
+      --dark3: #16161f;
+      --text: #f3f1ed;
+      --muted: #a09da6;
+      --wa: #25D366;
+      --wa-dark: #1da851;
+      --insta: #E1306C;
+      --glow-glow: rgba(223, 186, 107, 0.15);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* Custom Premium Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--dark);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(223, 186, 107, 0.3);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gold);
+    }
+
+    /* Background Ambient Dynamic Light Sources */
+    .ambient-glow-1 {
+      position: fixed;
+      top: -10%;
+      left: -10%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(223, 186, 107, 0.06) 0%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+      filter: blur(40px);
+    }
+
+    .ambient-glow-2 {
+      position: fixed;
+      bottom: -10%;
+      right: -10%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(142, 107, 223, 0.04) 0%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+      filter: blur(40px);
+    }
+
+    /* Animated Golden Particle Background Matrix Canvas */
+    #particleCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    /* Custom Fluid Dynamic Mouse Glow Spot (Desktop Only) */
+    .custom-cursor-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(223, 186, 107, 0.04) 0%, rgba(223, 186, 107, 0) 70%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 1;
+      transition: transform 0.1s cubic-bezier(0.1, 0.8, 0.3, 1);
+    }
+
+    /* Modern Glassmorphic Top Navigation Rig */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.25rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(7, 7, 9, 0.75);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-bottom: 1px solid rgba(223, 186, 107, 0.1);
+      transition: all 0.4s ease;
+    }
+
+    nav.scrolled {
+      padding: 0.9rem 3rem;
+      background: rgba(7, 7, 9, 0.9);
+      border-bottom-color: rgba(223, 186, 107, 0.2);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff 30%, var(--gold-light) 70%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .logo::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 40%;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: width 0.3s;
+    }
+
+    .logo:hover::after {
+      width: 100%;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-links a::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      text-shadow: 0 0 10px rgba(223, 186, 107, 0.3);
+    }
+
+    .nav-links a:hover::before {
+      width: 100%;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--dark);
+      padding: 0.7rem 1.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 15px rgba(223, 186, 107, 0.2);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: 0.5s;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(223, 186, 107, 0.4);
+    }
+
+    .nav-cta:hover::before {
+      left: 100%;
+    }
+
+    .insta-icon-btn {
+      color: var(--muted);
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+    }
+
+    .insta-icon-btn:hover {
+      color: var(--insta);
+      transform: scale(1.1) rotate(5deg);
+      filter: drop-shadow(0 0 8px rgba(225, 48, 108, 0.5));
+    }
+
+    .insta-icon-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* Premium Kinetic Hero Frame Workspace */
+    .hero {
+      min-height: 95vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 10rem 2rem 6rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid rgba(223, 186, 107, 0.3);
+      background: rgba(223, 186, 107, 0.05);
+      color: var(--gold);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.5rem;
+      border-radius: 2rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+      animation: floatAnim 4s ease-in-out infinite;
+      box-shadow: inset 0 0 10px rgba(223, 186, 107, 0.1);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7.5vw, 5.5rem);
+      line-height: 1.05;
+      font-weight: 900;
+      margin-bottom: 2rem;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+      background: linear-gradient(120deg, var(--gold-light) 0%, var(--gold) 60%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 640px;
+      line-height: 1.8;
+      margin-bottom: 3.5rem;
+      font-weight: 300;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    /* General Reveal Framework Structure */
+    section {
+      padding: 8rem 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 5rem;
+      position: relative;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 400;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Interactive Multi-Tier Presentation Cards Row */
+    .capabilities-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7rem;
+      margin-top: 2rem;
+    }
+
+    .event-row {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .event-row:nth-child(even) {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .event-row:nth-child(even) .event-image-side {
+      order: 2;
+    }
+
+    .event-row:nth-child(even) .event-text-side {
+      order: 1;
+    }
+
+    .event-image-side {
+      position: relative;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      aspect-ratio: 16/10;
+      border: 1px solid rgba(223, 186, 107, 0.15);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      background: var(--dark2);
+    }
+
+    .event-image-side::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 1.5rem;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+    }
+
+    .event-image-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      filter: grayscale(20%) brightness(90%);
+    }
+
+    .event-image-side:hover img {
+      transform: scale(1.05) rotate(0.5deg);
+      filter: grayscale(0%) brightness(100%);
+    }
+
+    .event-text-side h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 1.25rem;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .event-text-side h3 span {
+      color: var(--gold);
+    }
+
+    .event-text-side p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 1.75rem;
+      font-weight: 300;
+    }
+
+    .event-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .event-tag {
+      font-size: 0.75rem;
+      border: 1px solid rgba(223, 186, 107, 0.15);
+      color: #fff;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      background: rgba(223, 186, 107, 0.03);
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .event-row:hover .event-tag {
+      border-color: var(--gold);
+      background: rgba(223, 186, 107, 0.06);
+      color: var(--gold);
+    }
+
+    /* Floating Inline Control Grid Boxes */
+    .booking-action-box {
+      background: rgba(22, 22, 31, 0.4);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(223, 186, 107, 0.1);
+      padding: 1.5rem;
+      border-radius: 1.25rem;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .event-row:hover .booking-action-box {
+      border-color: rgba(223, 186, 107, 0.25);
+      box-shadow: 0 15px 40px rgba(223, 186, 107, 0.05);
+      background: rgba(22, 22, 31, 0.6);
+    }
+
+    .booking-fields {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-end;
+    }
+
+    .booking-date-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .booking-date-wrapper label {
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .booking-date-input {
+      background: #070709;
+      border: 1px solid rgba(223, 186, 107, 0.2);
+      color: #fff;
+      padding: 0.75rem 1rem;
+      border-radius: 0.6rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      width: 100%;
+      transition: all 0.3s;
+    }
+
+    .booking-date-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 15px rgba(223, 186, 107, 0.2);
+    }
+
+    .booking-date-input::-webkit-calendar-picker-indicator {
+      filter: invert(1) sepia(50%) saturate(1000%) hue-rotate(15deg);
+      cursor: pointer;
+    }
+
+    .btn-book-tier {
+      background: var(--wa);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+      height: 45px;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+    }
+
+    .btn-book-tier:hover {
+      background: var(--wa-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    }
+
+    .btn-book-tier svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* Portfolio Master Wall Grid Layer */
+    .works-showcase {
+      background: var(--dark2);
+      position: relative;
+    }
+
+    .gallery-grid-masonry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .gallery-card-premium {
+      position: relative;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      aspect-ratio: 0.95;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .gallery-card-premium img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gallery-overlay-details {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7, 7, 9, 0.95) 0%, rgba(7, 7, 9, 0.4) 50%, transparent 100%);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      transform: translateY(10px);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gallery-overlay-details h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 0.4rem;
+      font-weight: 700;
+      transform: translateY(5px);
+      transition: transform 0.5s;
+    }
+
+    .gallery-overlay-details p {
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+
+    .gallery-card-premium:hover img {
+      transform: scale(1.08) scale(1.02);
+    }
+
+    .gallery-card-premium:hover .gallery-overlay-details {
+      transform: translateY(0);
+      background: linear-gradient(to top, rgba(7, 7, 9, 0.98) 0%, rgba(7, 7, 9, 0.2) 70%, transparent 100%);
+    }
+
+    .gallery-card-premium:hover h4 {
+      transform: translateY(0);
+    }
+
+    /* Client Experience Dynamic Feedback Grid Panels */
+    .video-reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+
+    .video-review-card {
+      background: rgba(22, 22, 31, 0.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 2rem;
+      overflow: hidden;
+      border: 1px solid rgba(223, 186, 107, 0.12);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+      transition: transform 0.4s;
+    }
+
+    .video-review-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(223, 186, 107, 0.3);
+    }
+
+    .video-frame-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .video-frame-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-mock-thumbnail {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(15, 15, 20, 0.9), rgba(7, 7, 9, 0.7));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.4s;
+    }
+
+    .play-icon-button {
+      width: 65px;
+      height: 65px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      box-shadow: 0 0 30px rgba(223, 186, 107, 0.4);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      padding-left: 4px;
+    }
+
+    .video-mock-thumbnail:hover .play-icon-button {
+      transform: scale(1.15);
+      box-shadow: 0 0 40px rgba(223, 186, 107, 0.6);
+    }
+
+    .video-mock-thumbnail span {
+      font-size: 0.7rem;
+      color: #fff;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .video-client-card-details {
+      padding: 2rem;
+    }
+
+    .video-stars-rating {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.15em;
+    }
+
+    .video-review-quote {
+      font-size: 1rem;
+      color: #dfdde3;
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .video-client-profile {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 1.25rem;
+    }
+
+    .video-client-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--dark);
+      box-shadow: 0 4px 10px rgba(223, 186, 107, 0.2);
+    }
+
+    .video-client-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .video-client-tagline {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    /* Premium Cost Blueprint Engine Frame */
+    .customizer-card {
+      background: rgba(15, 15, 20, 0.6);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(223, 186, 107, 0.15);
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+      margin-top: 1rem;
+    }
+
+    .steps-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 2rem 3rem;
+      border-bottom: 1px solid rgba(223, 186, 107, 0.1);
+    }
+
+    .steps-info h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    .steps-info p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      font-weight: 400;
+    }
+
+    .steps-dots {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .step-indicator {
+      width: 45px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      transition: all 0.4s ease;
+    }
+
+    .step-indicator.active {
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .customizer-body {
+      padding: 3.5rem 3rem;
+      min-height: 360px;
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: panelFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .grid-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .option-card {
+      background: rgba(22, 22, 31, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 1.75rem;
+      border-radius: 1.25rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .option-card:hover {
+      border-color: rgba(223, 186, 107, 0.3);
+      transform: translateY(-3px);
+      background: rgba(22, 22, 31, 0.8);
+    }
+
+    .option-card.selected {
+      border-color: var(--gold);
+      background: rgba(223, 186, 107, 0.06);
+      box-shadow: 0 10px 30px rgba(223, 186, 107, 0.05);
+    }
+
+    .option-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .option-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+      font-weight: 300;
+    }
+
+    .option-card .check-mark {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: transparent;
+      transition: all 0.3s;
+    }
+
+    .option-card.selected .check-mark {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--dark);
+      font-weight: 900;
+    }
+
+    .slider-container {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 2rem;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.02);
+      margin-bottom: 2.5rem;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+      align-items: center;
+    }
+
+    .guest-count-badge {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1.25rem;
+      text-shadow: 0 0 15px rgba(223, 186, 107, 0.3);
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--gold);
+      background: rgba(255, 255, 255, 0.1);
+      height: 5px;
+      border-radius: 50px;
+      appearance: none;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+      font-weight: 500;
+    }
+
+    .addons-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .grid-addons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .addon-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(22, 22, 31, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 1.5rem;
+      border-radius: 1.25rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      user-select: none;
+    }
+
+    .addon-label input {
+      display: none;
+    }
+
+    .addon-label:hover {
+      border-color: rgba(223, 186, 107, 0.25);
+      background: rgba(22, 22, 31, 0.7);
+    }
+
+    .addon-label.checked {
+      border-color: var(--gold);
+      background: rgba(223, 186, 107, 0.04);
+      color: #fff;
+    }
+
+    .addon-info span {
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: block;
+      color: #fff;
+    }
+
+    .addon-info small {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+      display: block;
+      font-weight: 300;
+    }
+
+    .addon-toggle {
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: transparent;
+      transition: all 0.3s;
+    }
+
+    .addon-label.checked .addon-toggle {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--dark);
+      font-weight: 900;
+    }
+
+    .preview-container {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      background: rgba(0, 0, 0, 0.15);
+      padding: 2.5rem;
+      border-radius: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .preview-receipt h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+    }
+
+    .receipt-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      padding-bottom: 0.75rem;
+    }
+
+    .receipt-row span:first-child {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .receipt-row span:last-child {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .preview-display-box {
+      background: linear-gradient(135deg, rgba(223, 186, 107, 0.08) 0%, rgba(7, 7, 9, 0.5) 100%);
+      border: 1px solid rgba(223, 186, 107, 0.2);
+      border-radius: 1.25rem;
+      padding: 2.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: inset 0 0 20px rgba(223, 186, 107, 0.05);
+    }
+
+    .preview-display-box h5 {
+      font-size: 0.75rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 600;
+    }
+
+    .live-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: #fff;
+      margin: 0.75rem 0;
+      text-shadow: 0 0 20px rgba(223, 186, 107, 0.2);
+    }
+
+    .live-price-disclaimer {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .customizer-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 2rem 3rem;
+      border-top: 1px solid rgba(223, 186, 107, 0.1);
+    }
+
+    .btn-control {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      padding: 0.8rem 2rem;
+      border-radius: 0.5rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+      outline: none;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-control:hover {
+      border-color: rgba(223, 186, 107, 0.4);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .btn-control.hidden {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .btn-next {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--dark);
+      box-shadow: 0 4px 15px rgba(223, 186, 107, 0.2);
+    }
+
+    .btn-next:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(223, 186, 107, 0.35);
+      color: var(--dark);
+    }
+
+    .btn-submit-wa {
+      background: var(--wa) !important;
+      border-color: var(--wa) !important;
+      color: #fff !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 2rem;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2) !important;
+    }
+
+    .btn-submit-wa:hover {
+      background: var(--wa-dark) !important;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4) !important;
+    }
+
+    .btn-submit-wa svg {
+      width: 16px;
+      height: 16px;
+      fill: white;
+    }
+
+    /* Interactive Modular Sidebar Controls */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      z-index: 110;
+      padding: 0.5rem;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: 2px;
+    }
+
+    /* Float Operations Widget Config */
+    .wa-widget-wrapper {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 200;
+    }
+
+    .wa-badge-btn {
+      background: var(--wa);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      outline: none;
+    }
+
+    .wa-badge-btn:hover {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 12px 35px rgba(37, 211, 102, 0.5);
+    }
+
+    .wa-badge-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: white;
+    }
+
+    .wa-chat-window {
+      position: absolute;
+      bottom: 75px;
+      right: 0;
+      width: 320px;
+      background: #fff;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      display: none;
+      transform-origin: bottom right;
+      animation: widgetPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .wa-chat-window.active {
+      display: block;
+    }
+
+    @keyframes widgetPop {
+      from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .wa-window-header {
+      background: #075E54;
+      padding: 1.5rem 1.25rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wa-profile-area {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .wa-avatar {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .wa-status-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .wa-status-sub {
+      font-size: 0.72rem;
+      color: #a4e4cc;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.1rem;
+    }
+
+    .wa-pulse-dot {
+      width: 6px;
+      height: 6px;
+      background: #25D366;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 1.8s infinite;
+    }
+
+    .wa-close-btn {
+      background: transparent;
+      border: none;
+      color: #fff;
+      opacity: 0.6;
+      cursor: pointer;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .wa-close-btn:hover {
+      opacity: 1;
+    }
+
+    .wa-window-body {
+      background: #efeae2;
+      padding: 1.5rem 1.25rem;
+      min-height: 140px;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+    }
+
+    .wa-window-body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+    }
+
+    .wa-bubble {
+      background: #fff;
+      color: #222;
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 1.25rem 1.25rem 1.25rem;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      max-width: 90%;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      position: relative;
+      z-index: 1;
+    }
+
+    .wa-window-footer {
+      padding: 1rem;
+      background: #f0f0f0;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .wa-action-anchor {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      padding: 0.8rem;
+      border-radius: 0.8rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2);
+    }
+
+    .wa-action-anchor:hover {
+      background: #1da851;
+    }
+
+    .wa-action-anchor svg {
+      width: 16px;
+      height: 16px;
+      fill: white;
+    }
+
+    footer {
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      margin-top: 8rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .footer-logo span {
+      color: var(--gold);
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.75rem;
+      font-weight: 400;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .footer-social-link {
+      color: var(--muted);
+      transition: all 0.3s;
+    }
+
+    .footer-social-link:hover {
+      color: var(--insta);
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    .footer-social-link svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.5;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(0.95);
+        opacity: 0.5;
+      }
+    }
+
+    @keyframes floatAnim {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    /* ==========================================================================
+     STRICT BREAKPOINT TRANSLATION RULES
+     ========================================================================= */
+    @media(max-width: 1024px) {
+      nav {
+        padding: 1.25rem 2rem;
+      }
+
+      .event-row,
+      .event-row:nth-child(even) {
+        gap: 3rem;
+      }
+    }
+
+    @media(max-width: 900px) {
+      .gallery-grid-masonry {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+
+      .video-reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @media(max-width: 768px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      nav.scrolled {
+        padding: 0.8rem 1.5rem;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: rgba(15, 15, 20, 0.96);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        flex-direction: column;
+        padding: 7rem 2.5rem 2.5rem;
+        gap: 2rem;
+        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        border-left: 1px solid rgba(223, 186, 107, 0.15);
+        box-shadow: -15px 0 40px rgba(0, 0, 0, 0.6);
+        align-items: flex-start;
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 6px);
+      }
+
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -6px);
+      }
+
+      .nav-right {
+        margin-right: 3rem;
+        gap: 1rem;
+      }
+
+      .nav-cta {
+        padding: 0.6rem 1.25rem;
+        font-size: 0.8rem;
+      }
+
+      .event-row,
+      .event-row:nth-child(even) {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .event-row .event-image-side,
+      .event-row:nth-child(even) .event-image-side {
+        order: 1;
+      }
+
+      .event-row .event-text-side,
+      .event-row:nth-child(even) .event-text-side {
+        order: 2;
+      }
+
+      .preview-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 1.5rem;
+      }
+
+      .hero {
+        padding-top: 9rem;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+        gap: 1rem;
+      }
+
+      .hero-buttons .nav-cta,
+      .hero-buttons .btn-book-tier {
+        text-align: center;
+        justify-content: center;
+        width: 100%;
+        height: 48px;
+      }
+
+      .booking-fields {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.25rem;
+      }
+
+      .btn-book-tier {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .customizer-body {
+        padding: 2rem 1.5rem;
+      }
+
+      .steps-bar {
+        padding: 1.5rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+      }
+
+      .steps-dots {
+        align-self: flex-end;
+      }
+
+      .customizer-footer {
+        padding: 1.5rem;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .gallery-grid-masonry {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 5rem 1.25rem;
+      }
+
+      .live-price {
+        font-size: 2.6rem;
+      }
+    }
+
+    /* ===== TEAM SECTION ===== */
+    .team-section {
+      background: var(--dark2);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .team-card {
+      background: rgba(22, 22, 31, 0.5);
+      border: 1px solid rgba(223, 186, 107, 0.1);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .team-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .team-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(223, 186, 107, 0.3);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .team-card:hover::before {
+      opacity: 1;
+    }
+
+    .team-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      margin: 0 auto 1.25rem;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Playfair Display", serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--dark);
+      box-shadow: 0 8px 25px rgba(223, 186, 107, 0.25);
+      border: 2px solid rgba(223, 186, 107, 0.3);
+    }
+
+    .team-card.founder .team-avatar {
+      width: 110px;
+      height: 110px;
+      font-size: 2.4rem;
+      box-shadow: 0 10px 35px rgba(223, 186, 107, 0.35);
+    }
+
+    .team-founder-badge {
+      display: inline-block;
+      background: rgba(223, 186, 107, 0.12);
+      color: var(--gold);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: 2rem;
+      border: 1px solid rgba(223, 186, 107, 0.25);
+      margin-bottom: 0.75rem;
+    }
+
+    .team-name {
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.25rem;
+    }
+
+    .team-role {
+      font-size: 0.8rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .team-bio {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    .team-card.founder {
+      border-color: rgba(223, 186, 107, 0.2);
+    }
+
+    /* ===== EVENT DETAIL OVERLAY ===== */
+    .event-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      padding: 1rem;
+    }
+
+    .event-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .event-detail-panel {
+      background: var(--dark2);
+      border: 1px solid rgba(223, 186, 107, 0.2);
+      border-radius: 2rem;
+      max-width: 980px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(30px) scale(0.97);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(223, 186, 107, 0.3) transparent;
+    }
+
+    .event-overlay.open .event-detail-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .edp-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .edp-close:hover {
+      background: rgba(223, 186, 107, 0.1);
+      color: var(--gold);
+      border-color: rgba(223, 186, 107, 0.3);
+    }
+
+    .edp-hero {
+      background: linear-gradient(135deg, rgba(22, 22, 31, 1) 0%, rgba(15, 15, 20, 1) 100%);
+      padding: 3rem 3rem 2.5rem;
+      border-bottom: 1px solid rgba(223, 186, 107, 0.1);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .edp-emoji {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .edp-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .edp-title {
+      font-family: "Playfair Display", serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    .edp-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.75;
+      font-weight: 300;
+      max-width: 520px;
+    }
+
+    .edp-includes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .edp-tag {
+      font-size: 0.73rem;
+      background: rgba(223, 186, 107, 0.06);
+      border: 1px solid rgba(223, 186, 107, 0.18);
+      color: var(--text);
+      padding: 0.35rem 0.85rem;
+      border-radius: 2rem;
+      font-weight: 500;
+    }
+
+    .edp-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .edp-booking-col {
+      padding: 2.5rem 3rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .edp-booking-col h4 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 1.75rem;
+    }
+
+    .edp-field {
+      margin-bottom: 1.5rem;
+    }
+
+    .edp-field label {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .edp-field input,
+    .edp-field select {
+      width: 100%;
+      background: rgba(7, 7, 9, 0.8);
+      border: 1px solid rgba(223, 186, 107, 0.18);
+      color: #fff;
+      padding: 0.85rem 1rem;
+      border-radius: 0.75rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.3s;
+      appearance: none;
+    }
+
+    .edp-field input:focus,
+    .edp-field select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 15px rgba(223, 186, 107, 0.15);
+    }
+
+    .edp-field input::-webkit-calendar-picker-indicator {
+      filter: invert(1) sepia(50%) saturate(1000%) hue-rotate(15deg);
+      cursor: pointer;
+    }
+
+    .edp-field select option {
+      background: var(--dark2);
+      color: #fff;
+    }
+
+    .edp-guest-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .edp-book-btn {
+      width: 100%;
+      background: var(--wa);
+      color: #fff;
+      border: none;
+      padding: 1rem 1.5rem;
+      border-radius: 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      transition: all 0.3s;
+      margin-top: 0.5rem;
+      font-family: inherit;
+    }
+
+    .edp-book-btn:hover {
+      background: var(--wa-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
+    }
+
+    .edp-book-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: white;
+    }
+
+    .edp-history-col {
+      padding: 2.5rem 3rem;
+    }
+
+    .edp-history-col h4 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 1.75rem;
+    }
+
+    .edp-past-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .edp-past-item {
+      background: rgba(15, 15, 20, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      transition: border-color 0.3s;
+    }
+
+    .edp-past-item:hover {
+      border-color: rgba(223, 186, 107, 0.2);
+    }
+
+    .edp-past-item {
+      padding: 0 !important;
+      overflow: hidden;
+    }
+
+    .edp-past-img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .edp-past-item:hover .edp-past-img {
+      transform: scale(1.04);
+    }
+
+    .edp-past-info {
+      padding: 0.9rem 1.1rem;
+    }
+
+    .edp-past-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .edp-past-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.35;
+    }
+
+    .edp-past-date {
+      font-size: 0.7rem;
+      color: var(--gold);
+      font-weight: 600;
+      background: rgba(223, 186, 107, 0.08);
+      padding: 0.2rem 0.6rem;
+      border-radius: 1rem;
+      white-space: nowrap;
+      margin-left: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .edp-past-guests {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 0.3rem;
+    }
+
+    @media(max-width:768px) {
+      .edp-hero {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.5rem;
+      }
+
+      .edp-body {
+        grid-template-columns: 1fr;
+      }
+
+      .edp-booking-col {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 2rem 1.5rem;
+      }
+
+      .edp-history-col {
+        padding: 2rem 1.5rem;
+      }
+
+      .edp-title {
+        font-size: 1.6rem;
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+  <div class="custom-cursor-glow" id="cursorGlow"></div>
+  <canvas id="particleCanvas"></canvas>
+
+  <nav id="navbarRig">
+    <a href="#" class="logo">Celebra</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#events" onclick="toggleMenu()">Event Scope</a></li>
+      <li><a href="#works" onclick="toggleMenu()">Our Works</a></li>
+      <li><a href="#video-reviews" onclick="toggleMenu()">Video Reviews</a></li>
+      <li><a href="#planner" onclick="toggleMenu()">Interactive Planner</a></li>
+      <li><a href="#team" onclick="toggleMenu()">Our Team</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="https://www.instagram.com/_akash_eventz_/" target="_blank" rel="noopener noreferrer"
+        class="insta-icon-btn" aria-label="Follow Akash Eventz on Instagram">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+        </svg>
+      </a>
+      <a href="https://wa.me/918072001808?text=Hi%2C%20I%27d%20like%20to%20book%20a%20premium%20event!" target="_blank"
+        rel="noopener noreferrer" class="nav-cta">Premium Booking</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="Open Navigation Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">✦ Tier 3 Premium Experience ✦</div>
+    <h1>Engineered for<br /><em>impeccable</em><br />celebrations</h1>
+    <p>Explore our architectural layouts, visual past project galleries, and authentic customer video journals below to
+      construct your signature event blueprint profile.</p>
+    <div class="hero-buttons">
+      <a href="#planner" class="nav-cta" style="padding: 0.9rem 2.25rem;">Use Cost Estimator</a>
+      <a href="https://www.instagram.com/_akash_eventz_/" target="_blank" rel="noopener noreferrer"
+        class="btn-book-tier"
+        style="background: rgba(255,255,255,0.03); border: 1px solid var(--gold); color: var(--gold); align-self: center; border-radius: 0.5rem; height: auto; padding: 0.9rem 2.25rem;">View
+        Instagram Portfolio</a>
+    </div>
+  </section>
+
+  <section id="events">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Core Specializations</div>
+        <h2 class="section-title">Every Event Tier, <em>Expertly Orchestrated</em></h2>
+      </div>
+
+      <div class="capabilities-grid">
+
+        <div class="event-row">
+          <div class="event-image-side">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80"
+              alt="Wedding Previous Work"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="event-img-placeholder" style="display:none;">💍</div>
+          </div>
+          <div class="event-text-side">
+            <h3>Weddings & <span>Marriages</span></h3>
+            <p>Bespoke custom marriage management frameworks mapping your vision into precise material execution. We
+              manage absolute layout curation, custom background structural mechanics, and signature designer
+              floor-plans.</p>
+            <div class="event-meta-tags">
+              <span class="event-tag">Royal Stage Setups</span>
+              <span class="event-tag">Exotic Flower Styling</span>
+              <span class="event-tag">Elite Hospitality Row</span>
+            </div>
+            <div class="booking-action-box">
+              <div class="booking-fields">
+                <div class="booking-date-wrapper">
+                  <label for="date-marriage">Target Marriage Date</label>
+                  <input type="date" id="date-marriage" class="booking-date-input">
+                </div>
+                <button class="btn-book-tier" onclick="openEventDetail('wedding')">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                  </svg>
+                  Explore & Book →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-row">
+          <div class="event-image-side">
+            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=80"
+              alt="Birthday Previous Work"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="event-img-placeholder" style="display:none;">🎂</div>
+          </div>
+          <div class="event-text-side">
+            <h3>Thematic <span>Birthday Galas</span></h3>
+            <p>From luxurious milestone celebrations to immersive children’s wonderland designs. We engineer magnificent
+              overhead structural balloons architectures, specialized thematic entries, and high-tier display
+              arrangements.</p>
+            <div class="event-meta-tags">
+              <span class="event-tag">3D Backdrop Designs</span>
+              <span class="event-tag">Illuminated Letter Rigs</span>
+              <span class="event-tag">Candy Bar Structural Curation</span>
+            </div>
+            <div class="booking-action-box">
+              <div class="booking-fields">
+                <div class="booking-date-wrapper">
+                  <label for="date-birthday">Target Birthday Date</label>
+                  <input type="date" id="date-birthday" class="booking-date-input">
+                </div>
+                <button class="btn-book-tier" onclick="openEventDetail('birthday')">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                  </svg>
+                  Explore & Book →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-row">
+          <div class="event-image-side">
+            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=700&q=80"
+              alt="Corporate Previous Work"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="event-img-placeholder" style="display:none;">🏢</div>
+          </div>
+          <div class="event-text-side">
+            <h3>Corporate <span>Conclaves & Conferences</span></h3>
+            <p>High-profile professional event logistics configured for seamless execution. Perfectly integrated
+              audio-visual matrices, custom corporate branding media layers, and coordinated stage scheduling setups.
+            </p>
+            <div class="event-meta-tags">
+              <span class="event-tag">Led Screen Frameworks</span>
+              <span class="event-tag">Keynote Sound Alignment</span>
+              <span class="event-tag">VIP Lounge Lounge Curation</span>
+            </div>
+            <div class="booking-action-box">
+              <div class="booking-fields">
+                <div class="booking-date-wrapper">
+                  <label for="date-corporate">Target Conference Date</label>
+                  <input type="date" id="date-corporate" class="booking-date-input">
+                </div>
+                <button class="btn-book-tier" onclick="openEventDetail('corporate')">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39 alert-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                  </svg>
+                  Explore & Book →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-row">
+          <div class="event-image-side">
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=700&q=80"
+              alt="DJ Previous Work" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="event-img-placeholder" style="display:none;">🎧</div>
+          </div>
+          <div class="event-text-side">
+            <h3>High-Voltage <span>DJ Concert Parties</span></h3>
+            <p>Massive electronic sonic reinforcement setups engineered with pristine audio accuracy. Immersive laser
+              scanning arrays, computerized vertical truss dynamic moving lighting fixtures, and powerful bass response
+              matrices.</p>
+            <div class="event-meta-tags">
+              <span class="event-tag">Line Array Concert Audio</span>
+              <span class="event-tag">Neon Ambience Shading</span>
+              <span class="event-tag">CO2 Jet System Modules</span>
+            </div>
+            <div class="booking-action-box">
+              <div class="booking-fields">
+                <div class="booking-date-wrapper">
+                  <label for="date-dj">Target Concert Date</label>
+                  <input type="date" id="date-dj" class="booking-date-input">
+                </div>
+                <button class="btn-book-tier" onclick="openEventDetail('dj')">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                  </svg>
+                  Explore & Book →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-row">
+          <div class="event-image-side">
+            <img src="https://images.unsplash.com/photo-1523580494863-6f3031224594?auto=format&fit=crop&w=700&q=80"
+              alt="Academic Previous Work"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="event-img-placeholder" style="display:none;">🎓</div>
+          </div>
+          <div class="event-text-side">
+            <h3>School & College <span>Symposiums & Fests</span></h3>
+            <p>Vibrant large-scale academic orchestrations supporting substantial venue footprints. Custom technical
+              booth layouts, multi-layered audience seating architectures, and high-end festival stage monitoring
+              systems.</p>
+            <div class="event-meta-tags">
+              <span class="event-tag">Cultural Stage Trusses</span>
+              <span class="event-tag">Multi-Mic Panel Channels</span>
+              <span class="event-tag">Crowd Control Boundary Logistics</span>
+            </div>
+            <div class="booking-action-box">
+              <div class="booking-fields">
+                <div class="booking-date-wrapper">
+                  <label for="date-academic">Target Symposium Date</label>
+                  <input type="date" id="date-academic" class="booking-date-input">
+                </div>
+                <button class="btn-book-tier" onclick="openEventDetail('academic')">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                  </svg>
+                  Explore & Book →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="works-showcase" id="works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Media Records Desk</div>
+        <h2 class="section-title">Snapshots of <em>Realized Excellence</em></h2>
+      </div>
+
+      <div class="gallery-grid-masonry">
+
+        <div class="gallery-card-premium">
+          <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=500&q=80"
+            alt="Project Picture" onerror="this.style.display='none'; this.nextElementSibling.removeAttribute('style')">
+          <div class="gallery-overlay-details">
+            <h4>The Golden Pavilion Marriage</h4>
+            <p>Wedding Project • Grand Resort Hub</p>
+          </div>
+        </div>
+
+        <div class="gallery-card-premium">
+          <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=500&q=80"
+            alt="Project Picture" onerror="this.style.display='none'; this.nextElementSibling.removeAttribute('style')">
+          <div class="gallery-overlay-details">
+            <h4>Neon Lights Retro Birthday</h4>
+            <p>Thematic Birthday • Luxury Private Villa</p>
+          </div>
+        </div>
+
+        <div class="gallery-card-premium">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=500&q=80"
+            alt="Project Picture" onerror="this.style.display='none'; this.nextElementSibling.removeAttribute('style')">
+          <div class="gallery-overlay-details">
+            <h4>Techcrescenza Annual Summit</h4>
+            <p>Corporate Showcase • Star Convention Hall</p>
+          </div>
+        </div>
+
+        <div class="gallery-card-premium">
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=500&q=80"
+            alt="Project Picture" onerror="this.style.display='none'; this.nextElementSibling.removeAttribute('style')">
+          <div class="gallery-overlay-details">
+            <h4>Midnight Cyber Beats Concert</h4>
+            <p>Premium DJ Experience • Open Air Arena</p>
+          </div>
+        </div>
+
+        <div class="gallery-card-premium">
+          <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=500&q=80"
+            alt="Project Picture" onerror="this.style.display='none'; this.nextElementSibling.removeAttribute('style')">
+          <div class="gallery-overlay-details">
+            <h4>Brainiac Technical Symposium</h4>
+            <p>Academic Function • Institutional Main Campus</p>
+          </div>
+        </div>
+
+        <div class="gallery-card-premium">
+          <img src="https://images.unsplash.com/photo-1505232458627-a72726f5b710?auto=format&fit=crop&w=500&q=80"
+            alt="Project Picture" onerror="this.style.display='none'; this.nextElementSibling.removeAttribute('style')">
+          <div class="gallery-overlay-details">
+            <h4>The Emerald Floral Reception</h4>
+            <p>Wedding Reception • Canopy Grounds</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="video-reviews-showcase" id="video-reviews">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Authentic Experiences</div>
+        <h2 class="section-title">Live Dynamic <em>Video Testimonials</em></h2>
+      </div>
+
+      <div class="video-reviews-grid">
+
+        <div class="video-review-card">
+          <div class="video-frame-container">
+            <video id="reviewVid1" controls
+              poster="https://images.unsplash.com/photo-1605497746444-17f16f9f4c3c?auto=format&fit=crop&w=600&q=80">
+              <source src="#" type="video/mp4">
+            </video>
+            <div class="video-mock-thumbnail" onclick="this.remove(); document.getElementById('reviewVid1').play();">
+              <div class="play-icon-button">▶</div>
+              <span>Stream Review Footage</span>
+            </div>
+          </div>
+          <div class="video-client-card-details">
+            <div class="video-stars-rating">★★★★★</div>
+            <p class="video-review-quote">"The entire wedding arrangement layout left us absolutely speechless. Every
+              technical light matrix and entry transition cue matched perfectly."</p>
+            <div class="video-client-profile">
+              <div class="video-client-avatar">SM</div>
+              <div>
+                <div class="video-client-name">Suresh & Meera</div>
+                <div class="video-client-tagline">Grand Wedding Celebration</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-review-card">
+          <div class="video-frame-container">
+            <video id="reviewVid2" controls
+              poster="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80">
+              <source src="#" type="video/mp4">
+            </video>
+            <div class="video-mock-thumbnail" onclick="this.remove(); document.getElementById('reviewVid2').play();">
+              <div class="play-icon-button">▶</div>
+              <span>Stream Review Footage</span>
+            </div>
+          </div>
+          <div class="video-client-card-details">
+            <div class="video-stars-rating">★★★★★</div>
+            <p class="video-review-quote">"We coordinated our technical corporate symposium summit across two massive
+              days. Production logistics were crisp and completely handled on time."</p>
+            <div class="video-client-profile">
+              <div class="video-client-avatar">VK</div>
+              <div>
+                <div class="video-client-name">Vikram Krishnan</div>
+                <div class="video-client-tagline">Corporate Symposium Chair</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="planner">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Real-Time Estimator Matrix</div>
+        <h2 class="section-title">Configure your <em>unforgettable</em> event</h2>
+      </div>
+
+      <div class="customizer-card">
+        <div class="steps-bar">
+          <div class="steps-info">
+            <h3 id="stepTitle">Occasion Blueprint</h3>
+            <p id="stepSubtext">Specify the baseline event architecture template</p>
+          </div>
+          <div class="steps-dots">
+            <div class="step-indicator active" id="dot1"></div>
+            <div class="step-indicator" id="dot2"></div>
+            <div class="step-indicator" id="dot3"></div>
+          </div>
+        </div>
+
+        <div class="customizer-body">
+
+          <div class="step-panel active" id="stepPanel1">
+            <div class="grid-options">
+              <div class="option-card selected" onclick="selectEvent('Marriage', this)">
+                <h4>Marriage / Wedding</h4>
+                <p>Grand setup infrastructure matching your dream theme.</p>
+                <div class="check-mark">✓</div>
+              </div>
+              <div class="option-card" onclick="selectEvent('Birthday Party', this)">
+                <h4>Birthday Celebration</h4>
+                <p>Intimate thematic details, spectacular execution arrays.</p>
+                <div class="check-mark">✓</div>
+              </div>
+              <div class="option-card" onclick="selectEvent('Corporate Event', this)">
+                <h4>Corporate Gathering</h4>
+                <p>Seamless professional presentation modules and operations.</p>
+                <div class="check-mark">✓</div>
+              </div>
+              <div class="option-card" onclick="selectEvent('DJ Party', this)">
+                <h4>DJ Electronic Concert</h4>
+                <p>High voltage sonic capabilities and luminescent array rigs.</p>
+                <div class="check-mark">✓</div>
+              </div>
+              <div class="option-card" onclick="selectEvent('School / College Function', this)">
+                <h4>Academic Functions</h4>
+                <p>Large structural orchestration optimized for scale events.</p>
+                <div class="check-mark">✓</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-panel" id="stepPanel2">
+            <div class="slider-container">
+              <div class="slider-header">
+                <span>Expected Assembly Scale:</span>
+                <span class="guest-count-badge"><span id="guestValue">100</span> Guests</span>
+              </div>
+              <input type="range" min="50" max="1500" step="50" value="100" class="range-input" id="guestRange"
+                oninput="updateGuestCount(this.value)">
+              <div class="slider-labels">
+                <span>50 Guests</span>
+                <span>1,500+ Large Scale</span>
+              </div>
+            </div>
+
+            <div class="addons-title">Add Premium Architectural Layers</div>
+            <div class="grid-addons">
+              <label class="addon-label" id="label-dj">
+                <div class="addon-info">
+                  <span>Premium Live DJ Sound Array</span>
+                  <small>Club audio configuration setup</small>
+                </div>
+                <input type="checkbox" id="addon-dj" onchange="toggleAddon('dj')">
+                <div class="addon-toggle">✓</div>
+              </label>
+              <label class="addon-label" id="label-catering">
+                <div class="addon-info">
+                  <span>Luxury Gastronomy/Catering</span>
+                  <small>Curated elite multi-cuisine arrays</small>
+                </div>
+                <input type="checkbox" id="addon-catering" onchange="toggleAddon('catering')">
+                <div class="addon-toggle">✓</div>
+              </label>
+              <label class="addon-label" id="label-photography">
+                <div class="addon-info">
+                  <span>Cinematic Production Studio</span>
+                  <small>High definition tracking photography</small>
+                </div>
+                <input type="checkbox" id="addon-photography" onchange="toggleAddon('photography')">
+                <div class="addon-toggle">✓</div>
+              </label>
+              <label class="addon-label" id="label-decor">
+                <div class="addon-info">
+                  <span>Exotic Floral Decoration</span>
+                  <small>Thematic design integrations</small>
+                </div>
+                <input type="checkbox" id="addon-decor" onchange="toggleAddon('decor')">
+                <div class="addon-toggle">✓</div>
+              </label>
+            </div>
+          </div>
+
+          <div class="step-panel" id="stepPanel3">
+            <div class="preview-container">
+              <div class="preview-receipt">
+                <h4>System Configuration Overview</h4>
+                <ul class="receipt-list">
+                  <li class="receipt-row"><span>Occasion Selected:</span><span id="rec-type">Marriage</span></li>
+                  <li class="receipt-row"><span>Scale Multiplex:</span><span id="rec-guests">100 Pax Setup</span></li>
+                  <li class="receipt-row"><span>Premium Extensions:</span><span id="rec-addons"
+                      style="max-width:200px; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">None
+                      Selected</span></li>
+                </ul>
+              </div>
+              <div class="preview-display-box">
+                <h5>Estimated Budget Profile</h5>
+                <div class="live-price" id="totalPriceBox">₹75,000*</div>
+                <div class="live-price-disclaimer">*Comprehensive premium setup estimation</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="customizer-footer">
+          <button class="btn-control hidden" id="btnBack" onclick="changeStep(-1)">Back</button>
+          <button class="btn-control btn-next" id="btnAction" onclick="changeStep(1)">Next Section</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- TEAM SECTION -->
+  <section class="team-section" id="team">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">The People Behind The Magic</div>
+        <h2 class="section-title">Meet Our <em>Dream Team</em></h2>
+      </div>
+      <div class="team-grid">
+
+        <div class="team-card founder">
+          <div class="team-avatar">AK</div>
+          <div class="team-founder-badge">✦ Founder & Director</div>
+          <div class="team-name">Akash Kumar</div>
+          <div class="team-role">CEO & Creative Lead</div>
+          <p class="team-bio">With 12+ years in premium event orchestration, Akash founded Celebra with one vision —
+            turning every celebration into a story worth telling. He personally oversees each event blueprint.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar" style="font-size:1.5rem;">PV</div>
+          <div class="team-name">Priya Venkatesan</div>
+          <div class="team-role">Head of Décor & Design</div>
+          <p class="team-bio">A design powerhouse with an eye for detail. Priya leads all thematic decoration, floral
+            arrangements, and stage setups — crafting visual experiences that leave guests speechless.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar" style="font-size:1.5rem;">RS</div>
+          <div class="team-name">Rahul Shankar</div>
+          <div class="team-role">Audio & Visual Engineer</div>
+          <p class="team-bio">Rahul manages all sound systems, lighting rigs, LED screens, and technical setups. From
+            intimate gatherings to 1000-person concerts, he engineers perfect audio-visual experiences.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar" style="font-size:1.5rem;">ML</div>
+          <div class="team-name">Meena Lakshmi</div>
+          <div class="team-role">Client Relations Manager</div>
+          <p class="team-bio">Meena is your first point of contact and your trusted guide through the entire planning
+            process. She ensures every client feels heard, valued, and fully prepared on event day.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar" style="font-size:1.5rem;">KR</div>
+          <div class="team-name">Karthik Raj</div>
+          <div class="team-role">Logistics & Operations Lead</div>
+          <p class="team-bio">Karthik coordinates vendor networks, transport, venue setup schedules, and on-ground
+            logistics. His meticulous planning ensures every element is in place before your guests arrive.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar" style="font-size:1.5rem;">SF</div>
+          <div class="team-name">Sneha Fernandez</div>
+          <div class="team-role">Photography & Content Head</div>
+          <p class="team-bio">Sneha leads our in-house media team — capturing cinematic moments, drone shots, and
+            full-day photography coverage. Every frame she delivers is a memory worth keeping forever.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT DETAIL OVERLAY -->
+  <div class="event-overlay" id="eventOverlay" onclick="handleOverlayClick(event)">
+    <div class="event-detail-panel" id="eventDetailPanel">
+      <button class="edp-close" onclick="closeEventDetail()">✕</button>
+
+      <!-- Dynamic header filled by JS -->
+      <div class="edp-hero" id="edpHero"></div>
+
+      <div class="edp-body">
+        <!-- Booking Form -->
+        <div class="edp-booking-col">
+          <h4>📅 Book This Event</h4>
+          <div class="edp-field">
+            <label>Your Name</label>
+            <input type="text" id="edp-name" placeholder="e.g. Priya Sharma">
+          </div>
+          <div class="edp-field">
+            <label>Event Date</label>
+            <input type="date" id="edp-date">
+          </div>
+          <div class="edp-guest-row">
+            <div class="edp-field">
+              <label>Number of Guests</label>
+              <input type="number" id="edp-guests" placeholder="e.g. 150" min="10" max="2000">
+            </div>
+            <div class="edp-field">
+              <label>Event City</label>
+              <input type="text" id="edp-city" placeholder="e.g. Chennai">
+            </div>
+          </div>
+          <div class="edp-field">
+            <label>Preferred Venue Type</label>
+            <select id="edp-venue">
+              <option value="">-- Select --</option>
+              <option>Banquet Hall</option>
+              <option>Outdoor Garden / Lawn</option>
+              <option>Beach / Resort</option>
+              <option>Hotel / Convention Center</option>
+              <option>Home / Private Property</option>
+              <option>Open Ground / Arena</option>
+              <option>Yet to Decide</option>
+            </select>
+          </div>
+          <div class="edp-field">
+            <label>Additional Requirements</label>
+            <input type="text" id="edp-notes" placeholder="e.g. DJ, live catering, theme decor...">
+          </div>
+          <button class="edp-book-btn" onclick="sendEventBooking()">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+            </svg>
+            Send Enquiry via WhatsApp
+          </button>
+        </div>
+
+        <!-- Past Events -->
+        <div class="edp-history-col">
+          <h4>🏆 Our Previous Work</h4>
+          <div class="edp-past-list" id="edpPastList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wa-widget-wrapper">
+    <div class="wa-chat-window" id="waChatWindow">
+      <div class="wa-window-header">
+        <div class="wa-profile-area">
+          <div class="wa-avatar">C</div>
+          <div>
+            <div class="wa-status-title">Celebra Executive Help</div>
+            <div class="wa-status-sub"><span class="wa-pulse-dot"></span> Online (Instant Response Engine)</div>
+          </div>
+        </div>
+        <button class="wa-close-btn" onclick="toggleWaWidget()">×</button>
+      </div>
+      <div class="wa-window-body">
+        <div class="wa-bubble">
+          Hello! Specify your desired occasion blueprint requirements in our Interactive Planner module or click below
+          to interface immediately with our live premium planning desk.
+        </div>
+      </div>
+      <div class="wa-window-footer">
+        <a href="https://wa.me/918072001808?text=Hi%2C%20I%27m%20interested%20in%20arranging%20a%20premium%20luxury%20event!"
+          target="_blank" rel="noopener noreferrer" class="wa-action-anchor">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+          </svg>
+          Initialize Live Link
+        </a>
+      </div>
+    </div>
+    <button class="wa-badge-btn" onclick="toggleWaWidget()" aria-label="Toggle Help Desk">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+      </svg>
+    </button>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Celebra <span>Premium</span></div>
+    <p>© 2026 Celebra Operations. Built completely serverless for modern web configurations.</p>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/_akash_eventz_/" target="_blank" rel="noopener noreferrer"
+        class="footer-social-link" aria-label="Instagram Profile Link">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_TARGET = "918072001808";
+    let currentStep = 1;
+    let selectedEvent = "Marriage";
+    let totalGuests = 100;
+    let activeAddons = { dj: false, catering: false, photography: false, decor: false };
+
+    const BASE_PRICE_BOOK = {
+      'Marriage': 75000,
+      'Birthday Party': 15000,
+      'Corporate Event': 50000,
+      'DJ Party': 30000,
+      'School / College Function': 45000
+    };
+
+    const ADDON_PRICE_BOOK = { dj: 12000, catering: 25000, photography: 15000, decor: 20000 };
+
+    const STEP_METADATA = {
+      1: { title: "Occasion Blueprint", sub: "Specify the baseline event architecture template" },
+      2: { title: "Metrics & Enhancement Suite", sub: "Configure volume thresholds and supplemental components" },
+      3: { title: "System Preview Transmit", sub: "Review dynamic telemetry valuation before database relay" }
+    };
+
+    // 1. Dynamic Mouse Blur Tracking Glow (Desktop Only)
+    const glow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', (e) => {
+      if (window.innerWidth > 768) {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+      }
+    });
+
+    // 2. Navigation Transformation on Scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbarRig');
+      if (window.scrollY > 50) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+
+    // 3. Ultra-Smooth HTML5 Particle Canvas Background Matrix
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function initCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      particles = [];
+      const count = Math.min(Math.floor(window.innerWidth / 15), 90);
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.5 + 0.5,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          alpha: Math.random() * 0.5 + 0.2
+        });
+      }
+    }
+
+    function renderParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(223, 186, 107, ${p.alpha})`;
+        ctx.fill();
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+      });
+      requestAnimationFrame(renderParticles);
+    }
+
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+    renderParticles();
+
+    // Toggle Responsive Mobile Menu Drawer
+    function toggleMenu() {
+      const navLinks = document.getElementById("navLinks");
+      const burger = document.getElementById("menuToggle");
+      navLinks.classList.toggle("active");
+      burger.classList.toggle("active");
+    }
+
+    // Handle direct event block routing with raw date formatting parameters
+    function bookTierDirect(tierName, dateInputId) {
+      const rawDate = document.getElementById(dateInputId).value;
+      const safeDate = rawDate ? sanitizeInput(rawDate) : "Not Specified";
+      const safeTier = sanitizeInput(tierName);
+
+      const msgRaw = `✨ CELEBRA PREMIUM RESERVATION INQUIRY ✨
+
+` +
+        `• Selected Category: ${safeTier}
+` +
+        `• Requested Date: ${safeDate}
+
+` +
+        `Please confirm availability for this event.`;
+      const encoded = encodeURIComponent(msgRaw);
+      window.open(`https://wa.me/${WHATSAPP_TARGET}?text=${encoded}`, "_blank", "noopener,noreferrer");
+    }
+
+    function changeStep(direction) {
+      if (currentStep === 1 && direction === 1) {
+        document.getElementById("stepPanel1").classList.remove("active");
+        document.getElementById("stepPanel2").classList.add("active");
+        currentStep = 2;
+      } else if (currentStep === 2 && direction === -1) {
+        document.getElementById("stepPanel2").classList.remove("active");
+        document.getElementById("stepPanel1").classList.add("active");
+        currentStep = 1;
+      } else if (currentStep === 2 && direction === 1) {
+        calculateAndPopulateReceipt();
+        document.getElementById("stepPanel2").classList.remove("active");
+        document.getElementById("stepPanel3").classList.add("active");
+        currentStep = 3;
+      } else if (currentStep === 3 && direction === -1) {
+        document.getElementById("stepPanel3").classList.remove("active");
+        document.getElementById("stepPanel2").classList.add("active");
+        currentStep = 2;
+      } else if (currentStep === 3 && direction === 1) {
+        dispatchWhatsAppPayload();
+        return;
+      }
+      updateUIElements();
+    }
+
+    function updateUIElements() {
+      document.getElementById("stepTitle").innerText = STEP_METADATA[currentStep].title;
+      document.getElementById("stepSubtext").innerText = STEP_METADATA[currentStep].sub;
+
+      for (let i = 1; i <= 3; i++) {
+        const dot = document.getElementById("dot" + i);
+        if (currentStep >= i) dot.classList.add("active");
+        else dot.classList.remove("active");
+      }
+
+      const backBtn = document.getElementById("btnBack");
+      const nextBtn = document.getElementById("btnAction");
+
+      if (currentStep === 1) backBtn.classList.add("hidden");
+      else backBtn.classList.remove("hidden");
+
+      if (currentStep === 3) {
+        nextBtn.innerText = "Send Quote via WhatsApp";
+        nextBtn.classList.add("btn-submit-wa");
+        nextBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Transmit Quote`;
+      } else {
+        nextBtn.innerText = "Next Section";
+        nextBtn.classList.remove("btn-submit-wa");
+      }
+    }
+
+    function selectEvent(eventName, cardElement) {
+      selectedEvent = eventName;
+      document.querySelectorAll(".option-card").forEach(c => c.classList.remove("selected"));
+      cardElement.classList.add("selected");
+    }
+
+    function updateGuestCount(val) {
+      totalGuests = val;
+      document.getElementById("guestValue").innerText = val;
+    }
+
+    function toggleAddon(addonKey) {
+      const checkbox = document.getElementById("addon-" + addonKey);
+      activeAddons[addonKey] = checkbox.checked;
+      const label = document.getElementById("label-" + addonKey);
+      if (checkbox.checked) label.classList.add("checked");
+      else label.classList.remove("checked");
+    }
+
+    function calculateAndPopulateReceipt() {
+      const baseCost = BASE_PRICE_BOOK[selectedEvent] || 30000;
+      let supplementalCost = 0;
+      let explicitAddonsText = [];
+
+      for (let key in activeAddons) {
+        if (activeAddons[key]) {
+          supplementalCost += ADDON_PRICE_BOOK[key];
+          explicitAddonsText.push(key.toUpperCase());
+        }
+      }
+
+      let scalarMultiplier = 1.0;
+      if (totalGuests > 150 && totalGuests <= 500) scalarMultiplier = 1.25;
+      if (totalGuests > 500) scalarMultiplier = 1.55;
+
+      const totalValuation = Math.round((baseCost + supplementalCost) * scalarMultiplier);
+
+      document.getElementById("rec-type").innerText = selectedEvent;
+      document.getElementById("rec-guests").innerText = totalGuests + " Pax Setup";
+      document.getElementById("rec-addons").innerText = explicitAddonsText.join(", ") || "Base Framework Only";
+      document.getElementById("totalPriceBox").innerText = "₹" + totalValuation.toLocaleString('en-IN') + "*";
+    }
+
+    function dispatchWhatsAppPayload() {
+      const baseCost = BASE_PRICE_BOOK[selectedEvent] || 30000;
+      let supplementalCost = 0;
+      let explicitAddonsText = [];
+
+      for (let key in activeAddons) {
+        if (activeAddons[key]) {
+          supplementalCost += ADDON_PRICE_BOOK[key];
+          explicitAddonsText.push(key.toUpperCase());
+        }
+      }
+
+      let scalarMultiplier = 1.0;
+      if (totalGuests > 150 && totalGuests <= 500) scalarMultiplier = 1.25;
+      if (totalGuests > 500) scalarMultiplier = 1.55;
+
+      const finalValue = Math.round((baseCost + supplementalCost) * scalarMultiplier);
+      const addonsString = explicitAddonsText.join(", ") || "Base Setup Configurations";
+
+      const msgRaw = `✨ CELEBRA PREMIUM PLANNER QUOTE ✨
+
+` +
+        `• Occasion: ${selectedEvent}
+` +
+        `• Guests: ${totalGuests} Attendees
+` +
+        `• Add-ons: ${addonsString}
+` +
+        `• Estimate: ₹${finalValue.toLocaleString('en-IN')}
+
+` +
+        `Please share availability and a confirmed quote.`;
+      const textPayload = encodeURIComponent(msgRaw);
+      window.open(`https://wa.me/${WHATSAPP_TARGET}?text=${textPayload}`, "_blank", "noopener,noreferrer");
+    }
+
+
+    // ===== EVENT DETAIL OVERLAY DATA & LOGIC =====
+    const EVENT_DATA = {
+      wedding: {
+        emoji: "💍", label: "Weddings & Marriages",
+        title: "Royal Wedding Experience",
+        desc: "End-to-end wedding management built around your unique vision. From pre-wedding shoots to grand receptions — we handle everything with precision, elegance, and a personal touch.",
+        tags: ["Royal Stage Setup", "Exotic Florals", "Custom Mandap", "Catering", "Photography", "Lighting Design", "Guest Coordination"],
+        waName: "Wedding / Marriage",
+        past: [
+          { name: "Sharma–Pillai Royal Wedding", date: "Dec 2024", guests: "450 Guests", img: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" },
+          { name: "Arun & Deepika Reception Gala", date: "Oct 2024", guests: "320 Guests", img: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=600&q=80" },
+          { name: "Vikram & Meena Destination Wedding", date: "Aug 2024", guests: "180 Guests", img: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" },
+          { name: "Raj & Priya Classical Ceremony", date: "Jan 2024", guests: "90 Guests", img: "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=600&q=80" }
+        ]
+      },
+      birthday: {
+        emoji: "🎂", label: "Birthday Celebrations",
+        title: "Thematic Birthday Galas",
+        desc: "From whimsical kids' wonderlands to luxurious milestone 50th celebrations — we design immersive birthday experiences with custom themes, stunning decor, and entertainment that wows.",
+        tags: ["3D Backdrop Design", "Illuminated Letters", "Balloon Art", "Candy Bar", "DJ Setup", "Cake Coordination", "Photo Booth"],
+        waName: "Birthday Celebration",
+        past: [
+          { name: "Ananya's Enchanted Forest 7th Birthday", date: "Nov 2024", guests: "80 Guests", img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80" },
+          { name: "Mohan's Luxury 50th Milestone", date: "Sep 2024", guests: "200 Guests", img: "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=600&q=80" },
+          { name: "Little Arjun's Superhero Party", date: "Jul 2024", guests: "60 Kids", img: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80" },
+          { name: "Nithya's Boho Chic Birthday Night", date: "Mar 2024", guests: "120 Guests", img: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=600&q=80" }
+        ]
+      },
+      corporate: {
+        emoji: "🏢", label: "Corporate Events",
+        title: "Corporate Conclaves & Conferences",
+        desc: "High-profile corporate event logistics configured for seamless execution. We deliver perfectly integrated AV matrices, branded stage environments, keynote setups, and end-to-end coordination.",
+        tags: ["LED Screen Setup", "Keynote AV", "VIP Lounge", "Brand Branding", "Multi-Mic Panels", "Catering", "Technical Support"],
+        waName: "Corporate Event / Conference",
+        past: [
+          { name: "TechGrowth Annual Summit 2024", date: "Dec 2024", guests: "600 Delegates", img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80" },
+          { name: "Infosys Team Outing & Dinner", date: "Oct 2024", guests: "250 Employees", img: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=600&q=80" },
+          { name: "StartupFest Product Launch", date: "Aug 2024", guests: "300 Attendees", img: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=600&q=80" },
+          { name: "Zoho Leadership Conclave", date: "May 2024", guests: "180 Executives", img: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=600&q=80" }
+        ]
+      },
+      dj: {
+        emoji: "🎧", label: "DJ Parties & Nights",
+        title: "High-Voltage DJ Concert Parties",
+        desc: "Massive sonic reinforcement setups engineered with pristine audio precision. Immersive laser arrays, computerized moving lights, CO2 jet systems, and handpicked DJ lineups for electric nights.",
+        tags: ["Line Array Concert Audio", "Neon Lighting", "CO2 Jet System", "Laser Scanning", "Moving Head Fixtures", "DJ Booth Setup", "Crowd Barriers"],
+        waName: "DJ Party / Concert Night",
+        past: [
+          { name: "Midnight Cyber Beats Open-Air Concert", date: "Jan 2025", guests: "1200 Attendees", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80" },
+          { name: "New Year Eve Bash 2025", date: "Dec 2024", guests: "400 Guests", img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80" },
+          { name: "College Unwind DJ Night — VIT", date: "Sep 2024", guests: "800 Students", img: "https://images.unsplash.com/photo-1571266028243-d220c6a6cf90?auto=format&fit=crop&w=600&q=80" },
+          { name: "Private Corporate DJ Gala", date: "Nov 2024", guests: "220 Guests", img: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=600&q=80" }
+        ]
+      },
+      academic: {
+        emoji: "🎓", label: "School & College Functions",
+        title: "School & College Symposiums & Fests",
+        desc: "Vibrant large-scale academic orchestrations supporting substantial venue footprints. Custom booth layouts, multi-layered seating architectures, and festival-grade stage and sound systems.",
+        tags: ["Cultural Stage Setup", "Multi-Mic Channels", "Crowd Management", "Lighting Trusses", "Photo Wall", "Event Branding", "Faculty Lounge"],
+        waName: "School / College Function",
+        past: [
+          { name: "St. Joseph's Annual Day 2025", date: "Feb 2025", guests: "1000 Students", img: "https://images.unsplash.com/photo-1523580494863-6f3031224594?auto=format&fit=crop&w=600&q=80" },
+          { name: "SRM College Cultural Fest", date: "Jan 2025", guests: "2000 Students", img: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=600&q=80" },
+          { name: "PSBB Farewell Celebration", date: "Mar 2024", guests: "300 Graduates", img: "https://images.unsplash.com/photo-1529543544282-ea669407fca3?auto=format&fit=crop&w=600&q=80" },
+          { name: "Anna University Tech Symposium", date: "Nov 2024", guests: "500 Delegates", img: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80" }
+        ]
+      }
+    };
+
+    let currentEventKey = null;
+
+    function openEventDetail(key) {
+      currentEventKey = key;
+      const ev = EVENT_DATA[key];
+      // Populate header
+      // Data comes from trusted EVENT_DATA constant, not user input — safe innerHTML
+      document.getElementById("edpHero").innerHTML = `
+      <div>
+        <span class="edp-emoji">${ev.emoji}</span>
+        <div class="edp-label">${ev.label}</div>
+        <div class="edp-title">${ev.title}</div>
+        <div class="edp-desc">${ev.desc}</div>
+        <div class="edp-includes">${ev.tags.map(t => `<span class="edp-tag">${t}</span>`).join("")}</div>
+      </div>
+    `;
+      // Populate past events
+      // Data comes from trusted EVENT_DATA constant, not user input — safe innerHTML
+      document.getElementById("edpPastList").innerHTML = ev.past.map(p => `
+      <div class="edp-past-item">
+        <img class="edp-past-img" src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.background='#1a1a2e';this.style.height='130px'">
+        <div class="edp-past-info">
+          <div class="edp-past-name">${p.name}</div>
+          <div class="edp-past-guests">👥 ${p.guests}</div>
+        </div>
+      </div>
+    `).join("");
+      // Clear form
+      ["edp-name", "edp-date", "edp-guests", "edp-city", "edp-notes"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("edp-venue").value = "";
+      // Show overlay
+      document.getElementById("eventOverlay").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeEventDetail() {
+      document.getElementById("eventOverlay").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById("eventOverlay")) closeEventDetail();
+    }
+
+    function sanitizeInput(str) {
+      // Strips HTML tags and dangerous chars from user input before embedding in URLs
+      return String(str)
+        .replace(/<[^>]*>/g, "")
+        .replace(/[<>"'`]/g, "")
+        .trim()
+        .slice(0, 300);
+    }
+
+    function sendEventBooking() {
+      if (!currentEventKey) return;
+      const ev = EVENT_DATA[currentEventKey];
+
+      const name = sanitizeInput(document.getElementById("edp-name").value) || "Not provided";
+      const date = sanitizeInput(document.getElementById("edp-date").value) || "Not specified";
+      const guests = sanitizeInput(document.getElementById("edp-guests").value) || "Not specified";
+      const city = sanitizeInput(document.getElementById("edp-city").value) || "Not specified";
+      const venue = sanitizeInput(document.getElementById("edp-venue").value) || "Not specified";
+      const notes = sanitizeInput(document.getElementById("edp-notes").value) || "None";
+
+      const guestNum = parseInt(guests, 10);
+      if (guests !== "Not specified" && (isNaN(guestNum) || guestNum < 1 || guestNum > 100000)) {
+        alert("Please enter a valid number of guests.");
+        return;
+      }
+
+      const msgRaw =
+        "✨ CELEBRA PREMIUM EVENT ENQUIRY ✨\n\n" +
+        "• Event Type: " + ev.waName + "\n" +
+        "• Client Name: " + name + "\n" +
+        "• Event Date: " + date + "\n" +
+        "• No. of Guests: " + guests + "\n" +
+        "• Event City: " + city + "\n" +
+        "• Venue Preference: " + venue + "\n" +
+        "• Additional Notes: " + notes + "\n\n" +
+        "Please confirm availability and share a custom quote. Thank you!";
+
+      window.open(
+        "https://wa.me/" + WHATSAPP_TARGET + "?text=" + encodeURIComponent(msgRaw),
+        "_blank", "noopener,noreferrer"
+      );
+    }
+
+
+
+    // Close overlay on Escape key
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeEventDetail(); });
+
+    function toggleWaWidget() {
+      document.getElementById("waChatWindow").classList.toggle("active");
+    }
+  </script>
+
+</body>
+
+</html>
